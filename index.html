@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Happy Birthday Maya!</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=0,minimum-scale=1.0,maximum-scale=1.0">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Signika" rel="stylesheet">
+  <style>
+    /* ===== BASE ===== */
+    body {
+      background-color: #000;
+      -webkit-transition: background-color linear 5s;
+      -moz-transition:    background-color linear 5s;
+      -o-transition:      background-color linear 5s;
+      transition:         background-color linear 5s;
+      overflow-x: hidden;
+    }
+    .container { display: none; }
+
+    /* ===== LOADING ===== */
+    .loading {
+      position: fixed; z-index: 99999;
+      height: 2em; width: 2em;
+      margin: auto;
+      top: 0; left: 0; bottom: 0; right: 0;
+    }
+    .loading:before {
+      content: '';
+      display: block;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.3);
+    }
+    .loading:not(:required) {
+      font: 0/0 a;
+      color: transparent;
+      text-shadow: none;
+      background-color: transparent;
+      border: 0;
+    }
+    .loading:not(:required):after {
+      content: '';
+      display: block;
+      font-size: 10px;
+      width: 1em; height: 1em;
+      margin-top: -0.5em;
+      -webkit-animation: spinner 1500ms infinite linear;
+      -moz-animation:    spinner 1500ms infinite linear;
+      -o-animation:      spinner 1500ms infinite linear;
+      animation:         spinner 1500ms infinite linear;
+      border-radius: 0.5em;
+      box-shadow: #FFF 1.5em 0 0 0, rgba(0,0,0,.75) 1.1em 1.1em 0 0,
+                  rgba(0,0,0,.75) 0 1.5em 0 0, #FFF -1.1em 1.1em 0 0,
+                  rgba(0,0,0,.5) -1.5em 0 0 0, rgba(0,0,0,.5) -1.1em -1.1em 0 0,
+                  rgba(0,0,0,.75) 0 -1.5em 0 0, rgba(0,0,0,.75) 1.1em -1.1em 0 0;
+    }
+    @-webkit-keyframes spinner {
+      0%   { -webkit-transform: rotate(0deg);   transform: rotate(0deg); }
+      100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+    }
+    @keyframes spinner {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ===== BACKGROUND ANIMATION ===== */
+    .peach { background-color: #FFDAB9; }
+    .peach-after {
+      -webkit-animation: peach_alive linear 8s infinite;
+      animation:         peach_alive linear 8s infinite;
+    }
+    @-webkit-keyframes peach_alive {
+      0%   { background-color: #FFDAB9; }
+      25%  { background-color: #FFE4B5; }
+      50%  { background-color: #FFDAB9; }
+      75%  { background-color: #FFEFD5; }
+      100% { background-color: #FFDAB9; }
+    }
+    @keyframes peach_alive {
+      0%   { background-color: #FFDAB9; }
+      25%  { background-color: #FFE4B5; }
+      50%  { background-color: #FFDAB9; }
+      75%  { background-color: #FFEFD5; }
+      100% { background-color: #FFDAB9; }
+    }
+
+    /* ===== BULBS ===== */
+    .bulb {
+      width: 50px; height: 50px;
+      margin: auto;
+      background-repeat: no-repeat;
+      background-position: center 0;
+      background-size: 50px 50px;
+    }
+    .bulb-holder { height: 70px; }
+
+    /* -- glow on (5s one-shot) -- */
+    .bulb-glow-yellow {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_yellow.png');
+      -webkit-animation: bulb_glow_yellow linear 5s;
+      animation:         bulb_glow_yellow linear 5s;
+    }
+    @-webkit-keyframes bulb_glow_yellow {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_yellow.png'); opacity:1; }
+    }
+    @keyframes bulb_glow_yellow {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_yellow.png'); opacity:1; }
+    }
+    .bulb-glow-red {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_red.png');
+      -webkit-animation: bulb_glow_red linear 5s;
+      animation:         bulb_glow_red linear 5s;
+    }
+    @-webkit-keyframes bulb_glow_red {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_red.png'); opacity:1; }
+    }
+    @keyframes bulb_glow_red {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_red.png'); opacity:1; }
+    }
+    .bulb-glow-blue {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_blue.png');
+      -webkit-animation: bulb_glow_blue linear 5s;
+      animation:         bulb_glow_blue linear 5s;
+    }
+    @-webkit-keyframes bulb_glow_blue {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_blue.png'); opacity:1; }
+    }
+    @keyframes bulb_glow_blue {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_blue.png'); opacity:1; }
+    }
+    .bulb-glow-green {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_green.png');
+      -webkit-animation: bulb_glow_green linear 5s;
+      animation:         bulb_glow_green linear 5s;
+    }
+    @-webkit-keyframes bulb_glow_green {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_green.png'); opacity:1; }
+    }
+    @keyframes bulb_glow_green {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_green.png'); opacity:1; }
+    }
+    .bulb-glow-pink {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_pink.png');
+      -webkit-animation: bulb_glow_pink linear 5s;
+      animation:         bulb_glow_pink linear 5s;
+    }
+    @-webkit-keyframes bulb_glow_pink {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_pink.png'); opacity:1; }
+    }
+    @keyframes bulb_glow_pink {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_pink.png'); opacity:1; }
+    }
+    .bulb-glow-orange {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_orange.png');
+      -webkit-animation: bulb_glow_orange linear 5s;
+      animation:         bulb_glow_orange linear 5s;
+    }
+    @-webkit-keyframes bulb_glow_orange {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_orange.png'); opacity:1; }
+    }
+    @keyframes bulb_glow_orange {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); opacity:0; }
+      50%  { opacity:1; }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_orange.png'); opacity:1; }
+    }
+
+    /* -- glow after music (infinite blink) -- */
+    .bulb-glow-yellow-after {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_yellow.png');
+      -webkit-animation: bulb_glow_yellow_after linear 1s infinite;
+      animation:         bulb_glow_yellow_after linear 1s infinite;
+    }
+    @-webkit-keyframes bulb_glow_yellow_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_yellow.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    @keyframes bulb_glow_yellow_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_yellow.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    .bulb-glow-red-after {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_red.png');
+      -webkit-animation: bulb_glow_red_after linear 1.2s infinite;
+      animation:         bulb_glow_red_after linear 1.2s infinite;
+    }
+    @-webkit-keyframes bulb_glow_red_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_red.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    @keyframes bulb_glow_red_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_red.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    .bulb-glow-blue-after {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_blue.png');
+      -webkit-animation: bulb_glow_blue_after linear 1.4s infinite;
+      animation:         bulb_glow_blue_after linear 1.4s infinite;
+    }
+    @-webkit-keyframes bulb_glow_blue_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_blue.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    @keyframes bulb_glow_blue_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_blue.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    .bulb-glow-green-after {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_green.png');
+      -webkit-animation: bulb_glow_green_after linear 1.8s infinite;
+      animation:         bulb_glow_green_after linear 1.8s infinite;
+    }
+    @-webkit-keyframes bulb_glow_green_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_green.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    @keyframes bulb_glow_green_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_green.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    .bulb-glow-pink-after {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_pink.png');
+      -webkit-animation: bulb_glow_pink_after linear 2s infinite;
+      animation:         bulb_glow_pink_after linear 2s infinite;
+    }
+    @-webkit-keyframes bulb_glow_pink_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_pink.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    @keyframes bulb_glow_pink_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_pink.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    .bulb-glow-orange-after {
+      background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_orange.png');
+      -webkit-animation: bulb_glow_orange_after linear 2.2s infinite;
+      animation:         bulb_glow_orange_after linear 2.2s infinite;
+    }
+    @-webkit-keyframes bulb_glow_orange_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_orange.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+    @keyframes bulb_glow_orange_after {
+      0%   { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+      50%  { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb_orange.png'); }
+      100% { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/bulb.png'); }
+    }
+
+    /* ===== AUDIO ===== */
+    audio { display: none; }
+
+    /* ===== BANNER ===== */
+    .bannar {
+      max-width: 100%;
+      -webkit-transform: translate(0,-500px);
+      transform:         translate(0,-500px);
+    }
+    .bannar-come {
+      -webkit-animation: bannar_come linear 6s;
+      -webkit-transform: translate(0,0);
+      animation:         bannar_come linear 6s;
+      transform:         translate(0,0);
+    }
+    @-webkit-keyframes bannar_come {
+      0%   { -webkit-transform: translate(0,-1000px); }
+      33%  { -webkit-transform: rotate(10deg); }
+      66%  { -webkit-transform: rotate(-10deg); }
+      100% { -webkit-transform: translate(0,0); }
+    }
+    @keyframes bannar_come {
+      0%   { transform: translate(0,-1000px); }
+      33%  { transform: rotate(10deg); }
+      66%  { transform: rotate(-10deg); }
+      100% { transform: translate(0,0); }
+    }
+
+    /* ===== BALLOONS ===== */
+    .balloons {
+      position: fixed;
+      bottom: -200px;
+      opacity: 0.6;
+      z-index: 99;
+      width: 100px; height: 183px;
+      background-repeat: no-repeat;
+      background-size: 100px 183px;
+    }
+    .balloons h2 {
+      text-transform: uppercase;
+      font-family: 'Signika', sans-serif;
+      font-size: 50px;
+      text-shadow: 5px 5px 5px #FFF;
+      display: none;
+    }
+    /* MAYA — 4 balloons, cycling through the 7 balloon images */
+    #b1,  #b11 { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/b1.png'); }
+    #b2,  #b22 { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/b3.png'); }
+    #b3,  #b33 { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/b5.png'); }
+    #b4,  #b44 { background-image: url('https://raw.githubusercontent.com/sapthesh/Birthday/master/b7.png'); }
+
+    .balloons-rotate-behaviour-one {
+      -webkit-animation: balloons_rotate_one linear 10s infinite;
+      -webkit-transform: rotate(30deg);
+      animation:         balloons_rotate_one linear 10s infinite;
+      transform:         rotate(30deg);
+    }
+    @-webkit-keyframes balloons_rotate_one {
+      0%   { -webkit-transform: rotate(30deg);  }
+      50%  { -webkit-transform: rotate(-30deg); }
+      100% { -webkit-transform: rotate(30deg);  }
+    }
+    @keyframes balloons_rotate_one {
+      0%   { transform: rotate(30deg);  }
+      50%  { transform: rotate(-30deg); }
+      100% { transform: rotate(30deg);  }
+    }
+    .balloons-rotate-behaviour-two {
+      -webkit-animation: balloons_rotate_two linear 10s infinite;
+      -webkit-transform: rotate(-20deg);
+      animation:         balloons_rotate_two linear 10s infinite;
+      transform:         rotate(-20deg);
+    }
+    @-webkit-keyframes balloons_rotate_two {
+      0%   { -webkit-transform: rotate(-20deg); }
+      50%  { -webkit-transform: rotate(20deg);  }
+      100% { -webkit-transform: rotate(-20deg); }
+    }
+    @keyframes balloons_rotate_two {
+      0%   { transform: rotate(-20deg); }
+      50%  { transform: rotate(20deg);  }
+      100% { transform: rotate(-20deg); }
+    }
+
+    .balloon-border {
+      position: fixed;
+      top: 100%;
+      opacity: 0.5;
+      z-index: 9999;
+    }
+
+    /* ===== CAKE (converted from cake.less, @D = 300px) ===== */
+    .cake {
+      position: absolute;
+      display: none;
+      left: 50%;
+      margin-left: -150px;
+      width: 300px; height: 300px;
+    }
+    .cake:after {
+      background: rgba(255,255,255,1);
+      border-radius: 300px;
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 300px; height: 6px;
+    }
+    .velas {
+      background: rgba(255,255,255,1);
+      border-radius: 100%;
+      position: absolute;
+      top: 50%; left: 50%;
+      margin-left: -7.5px;
+      margin-top: -25px;
+      width: 15px; height: 50px;
+    }
+    .velas:after, .velas:before {
+      background: rgba(255,0,0,0.4);
+      content: "";
+      position: absolute;
+      width: 100%; height: 7px;
+    }
+    .velas:after  { top: 25%; left: 0; }
+    .velas:before { top: 45%; left: 0; }
+    .fuego {
+      display: none;
+      border-radius: 100%;
+      box-shadow: 0 0 40px 10px rgba(248,233,209,0.2);
+      position: absolute;
+      top: -12px; left: 50%;
+      margin-left: -10px;
+      width: 20px; height: 37.5px;
+    }
+    .fuego:nth-child(1) { -webkit-animation: fuego 2s   infinite; animation: fuego 2s   infinite; }
+    .fuego:nth-child(2) { -webkit-animation: fuego 1.5s infinite; animation: fuego 1.5s infinite; }
+    .fuego:nth-child(3) { -webkit-animation: fuego 1s   infinite; animation: fuego 1s   infinite; }
+    .fuego:nth-child(4) { -webkit-animation: fuego 0.5s infinite; animation: fuego 0.5s infinite; }
+    .fuego:nth-child(5) { -webkit-animation: fuego 0.2s infinite; animation: fuego 0.2s infinite; }
+    @-webkit-keyframes fuego {
+      0%   { background: rgba(254,248,97,0.5);  -webkit-transform: translateY(0)     scale(1); }
+      50%  { background: rgba(255,50,0,0.1);    -webkit-transform: translateY(-60px) scale(0); }
+      100% { background: rgba(254,248,97,0.5);  -webkit-transform: translateY(0)     scale(1); }
+    }
+    @keyframes fuego {
+      0%   { background: rgba(254,248,97,0.5); transform: translateY(0)     scale(1); }
+      50%  { background: rgba(255,50,0,0.1);   transform: translateY(-60px) scale(0); }
+      100% { background: rgba(254,248,97,0.5); transform: translateY(0)     scale(1); }
+    }
+    .cobertura {
+      background: rgba(236,231,227,1);
+      border-radius: 150px;
+      position: absolute;
+      top: 60%; left: 50%;
+      margin-left: -83px;
+      margin-top: -15px;
+      width: 167px; height: 37.5px;
+      z-index: 10;
+    }
+    .cobertura:after, .cobertura:before {
+      background: rgba(236,231,227,1);
+      border-radius: 300px;
+      content: "";
+      position: absolute;
+      width: 15px; height: 30px;
+    }
+    .cobertura:after  { top: 20px;  right: 43px; }
+    .cobertura:before { top: 30px;  right: 27px; }
+    .bizcocho {
+      background: rgba(109,56,38,1);
+      position: absolute;
+      bottom: 0; left: 50%;
+      margin-left: -75px;
+      width: 150px; height: 100px;
+    }
+    .bizcocho:after, .bizcocho:before {
+      background: rgba(236,231,227,0.6);
+      content: "";
+      position: absolute;
+      width: 100%; height: 15px;
+    }
+    .bizcocho:after  { top: 30%; left: 0; }
+    .bizcocho:before { top: 60%; left: 0; }
+
+    /* ===== MESSAGE ===== */
+    .cake-cover { margin-top: 220px; }
+    .message { margin-top: 200px; display: none; }
+    .message p {
+      font-family: 'Signika', sans-serif;
+      font-size: 30px;
+      text-transform: uppercase;
+      color: #C4515C;
+      text-shadow: 2px 2px 2px #FFF;
+      display: none;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* ===== BUTTONS ===== */
+    #play,#bannar_coming,#balloons_flying,#cake_fadein,#light_candle,#wish_message,#story {
+      display: none;
+    }
+    .btn-primary {
+      border-color: #466baf;
+      padding: 10px;
+      text-transform: uppercase;
+      font-family: 'Signika', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      background-color: #466baf;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary:active {
+      border-color: #fff;
+      color: #fff;
+      background-color: #466baf;
+    }
+
+    /* ===== BUTTON BAR (wraps on mobile) ===== */
+    .btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px;
+    }
+    .btn-bar .btn { flex: 0 0 auto; }
+
+    /* ===== MOBILE — iPhone 15/16 Pro Max (≤ 500px CSS width) ===== */
+    @media (max-width: 500px) {
+      .btn-primary { padding: 7px 9px; font-size: 10px; letter-spacing: 0; }
+      .bulb        { width: 35px; height: 35px; background-size: 35px 35px; }
+      .bulb-holder { height: 50px; }
+      .balloons h2 { font-size: 38px; }
+      .cake-cover  { margin-top: 140px; }
+      .message     { margin-top: 60px; }
+      .message p   { font-size: 19px; }
+      .navbar-fixed-bottom { padding: 2px 0; }
+      .msg-box     { padding: 22px 18px; }
+      .msg-box h3  { font-size: 17px; }
+      .msg-box textarea { height: 120px; font-size: 14px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="loading"></div>
+
+  <audio class="song" controls loop>
+    <source src="https://raw.githubusercontent.com/sapthesh/Birthday/master/hbd.mp3">
+    Your browser doesn't support audio.
+  </audio>
+
+  <!-- Balloons spelling MAYA -->
+  <div class="balloons text-center" id="b1">
+    <h2 style="color:#F2B300;">M</h2>
+  </div>
+  <div class="balloons text-center" id="b2">
+    <h2 style="color:#D14D39;">A</h2>
+  </div>
+  <div class="balloons text-center" id="b3">
+    <h2 style="color:#8377E4;">Y</h2>
+  </div>
+  <div class="balloons text-center" id="b4">
+    <h2 style="color:#20CFB4;">A</h2>
+  </div>
+
+  <img src="https://raw.githubusercontent.com/sapthesh/Birthday/master/Balloon-Border.png" width="100%" class="balloon-border">
+
+
+  <div class="container">
+    <!-- Bulbs row -->
+    <div class="row">
+      <div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_yellow"></div></div>
+      <div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_red"></div></div>
+      <div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_blue"></div></div>
+      <div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_green"></div></div>
+      <div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_pink"></div></div>
+      <div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_orange"></div></div>
+    </div>
+
+    <!-- Banner row -->
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <img src="https://raw.githubusercontent.com/sapthesh/Birthday/master/banner.png" class="bannar">
+      </div>
+    </div>
+
+    <!-- Cake row -->
+    <div class="row cake-cover">
+      <div class="col-md-12 text-center">
+        <div class="cake">
+          <div class="velas">
+            <div class="fuego"></div>
+            <div class="fuego"></div>
+            <div class="fuego"></div>
+            <div class="fuego"></div>
+            <div class="fuego"></div>
+          </div>
+          <div class="cobertura"></div>
+          <div class="bizcocho"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message row (populated dynamically) -->
+    <div class="row message">
+      <div class="col-md-8 col-md-offset-2" id="message-content"></div>
+    </div>
+
+    <!-- Bottom nav -->
+    <div class="navbar navbar-fixed-bottom">
+      <div class="row">
+        <div class="col-xs-12 col-md-6 col-md-offset-3 btn-bar">
+          <button class="btn btn-primary" id="turn_on">Turn On Lights</button>
+          <button class="btn btn-primary" id="play">Play Music</button>
+          <button class="btn btn-primary" id="bannar_coming">Let's Decorate</button>
+          <button class="btn btn-primary" id="balloons_flying">Fly With Balloons</button>
+          <button class="btn btn-primary" id="cake_fadein">Most Delicious Cake Ever</button>
+          <button class="btn btn-primary" id="light_candle">Light Candle</button>
+          <button class="btn btn-primary" id="wish_message">Happy Birthday</button>
+          <button class="btn btn-primary" id="story">A message for you</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+  <script>
+    $(window).load(function () {
+      $('.loading').fadeOut('fast');
+      $('.container').fadeIn('fast');
+    });
+
+    $(document).ready(function () {
+      var vw;
+
+      /* Compute balloon gap so MAYA always fits within the viewport */
+      function balloonGap(halfVw) {
+        return Math.min(100, Math.floor((halfVw - 55) / 2));
+      }
+
+      /* -- Resize: reposition balloons when they've been locked in place -- */
+      $(window).resize(function () {
+        vw = $(window).width() / 2;
+        var g = balloonGap(vw);
+        $('#b11').animate({ top: 240, left: vw - g * 1.5 }, 500);
+        $('#b22').animate({ top: 240, left: vw - g * 0.5 }, 500);
+        $('#b33').animate({ top: 240, left: vw + g * 0.5 }, 500);
+        $('#b44').animate({ top: 240, left: vw + g * 1.5 }, 500);
+      });
+
+      /* -- 1. Turn On Lights -- */
+      $('#turn_on').click(function () {
+        $('#bulb_yellow').addClass('bulb-glow-yellow');
+        $('#bulb_red').addClass('bulb-glow-red');
+        $('#bulb_blue').addClass('bulb-glow-blue');
+        $('#bulb_green').addClass('bulb-glow-green');
+        $('#bulb_pink').addClass('bulb-glow-pink');
+        $('#bulb_orange').addClass('bulb-glow-orange');
+        $('body').addClass('peach');
+        $(this).fadeOut('slow').delay(5000).promise().done(function () {
+          $('#play').fadeIn('slow');
+        });
+      });
+
+      /* -- 2. Play Music -- */
+      $('#play').click(function () {
+        $('.song')[0].play();
+        $('#bulb_yellow').addClass('bulb-glow-yellow-after');
+        $('#bulb_red').addClass('bulb-glow-red-after');
+        $('#bulb_blue').addClass('bulb-glow-blue-after');
+        $('#bulb_green').addClass('bulb-glow-green-after');
+        $('#bulb_pink').addClass('bulb-glow-pink-after');
+        $('#bulb_orange').addClass('bulb-glow-orange-after');
+        $('body').addClass('peach-after');
+        $(this).fadeOut('slow').delay(6000).promise().done(function () {
+          $('#bannar_coming').fadeIn('slow');
+        });
+      });
+
+      /* -- 3. Decorate (banner) -- */
+      $('#bannar_coming').click(function () {
+        $('.bannar').addClass('bannar-come');
+        $(this).fadeOut('slow').delay(6000).promise().done(function () {
+          $('#balloons_flying').fadeIn('slow');
+        });
+      });
+
+      /* -- Balloon random-float loops — clamped to viewport so nothing flies off-screen -- */
+      function randLeft()  { return Math.max(0, $(window).width() * 0.72 - 100) * Math.random(); }
+      function randBottom(){ return Math.min(350, $(window).height() * 0.38) * Math.random(); }
+      function loopOne()   { $('#b1').animate({ left: randLeft(), bottom: randBottom() }, 10000, loopOne); }
+      function loopTwo()   { $('#b2').animate({ left: randLeft(), bottom: randBottom() }, 10000, loopTwo); }
+      function loopThree() { $('#b3').animate({ left: randLeft(), bottom: randBottom() }, 10000, loopThree); }
+      function loopFour()  { $('#b4').animate({ left: randLeft(), bottom: randBottom() }, 10000, loopFour); }
+
+      /* -- 4. Fly With Balloons -- */
+      $('#balloons_flying').click(function () {
+        $('.balloon-border').animate({ top: -500 }, 8000);
+        $('#b1,#b3').addClass('balloons-rotate-behaviour-one');
+        $('#b2,#b4').addClass('balloons-rotate-behaviour-two');
+        loopOne(); loopTwo(); loopThree(); loopFour();
+        $(this).fadeOut('slow').delay(5000).promise().done(function () {
+          $('#cake_fadein').fadeIn('slow');
+        });
+      });
+
+      /* -- 5. Show Cake -- */
+      $('#cake_fadein').click(function () {
+        $('.cake').fadeIn('slow');
+        $(this).fadeOut('slow').delay(3000).promise().done(function () {
+          $('#light_candle').fadeIn('slow');
+        });
+      });
+
+      /* -- 6. Light Candle -- */
+      $('#light_candle').click(function () {
+        $('.fuego').fadeIn('slow');
+        $(this).fadeOut('slow').promise().done(function () {
+          $('#wish_message').fadeIn('slow');
+        });
+      });
+
+      /* -- 7. Happy Birthday — balloons fly to spell MAYA -- */
+      $('#wish_message').click(function () {
+        vw = $(window).width() / 2;
+        var g = balloonGap(vw);
+        $('#b1,#b2,#b3,#b4').stop();
+        $('#b1').attr('id', 'b11');
+        $('#b2').attr('id', 'b22');
+        $('#b3').attr('id', 'b33');
+        $('#b4').attr('id', 'b44');
+        $('#b11').animate({ top: 240, left: vw - g * 1.5 }, 500);
+        $('#b22').animate({ top: 240, left: vw - g * 0.5 }, 500);
+        $('#b33').animate({ top: 240, left: vw + g * 0.5 }, 500);
+        $('#b44').animate({ top: 240, left: vw + g * 1.5 }, 500);
+        $('.balloons').css('opacity', '0.9');
+        $('.balloons h2').fadeIn(3000);
+        $(this).fadeOut('slow').delay(3000).promise().done(function () {
+          $('#story').fadeIn('slow');
+        });
+      });
+
+      /* -- 8. A message for you — play message immediately -- */
+      var messageLines = [
+        "One year, two countries, a thousand reasons I fall for you every single day.",
+        "You are the easiest person to love and the hardest to be away from.",
+        "Wishing I was there to hold you today.",
+        "I've seen the way you love, and it changed me.",
+        "Every late night call, every trip, every moment with you — worth every mile.",
+        "Happy Birthday, Maya. 💕",
+        "I'll see you soon"
+      ];
+
+      $('#story').click(function () {
+        $(this).fadeOut('slow');
+
+        /* Hide the MAYA balloons */
+        $('.balloons').fadeOut('slow');
+
+        /* Build <p> elements */
+        var $content = $('#message-content').empty();
+        messageLines.forEach(function (line) {
+          $content.append($('<p>').text(line));
+        });
+
+        /* Hide cake, show message, play line-by-line */
+        $('.cake').fadeOut('fast').promise().done(function () {
+          $('.message').fadeIn('slow');
+          var $paras = $content.find('p');
+          var total  = $paras.length;
+
+          function msgLoop(i) {
+            if (i >= total) {
+              $paras.last().fadeOut('slow').promise().done(function () {
+                $('.cake').fadeIn('fast');
+              });
+              return;
+            }
+            $paras.eq(i).fadeIn('slow').delay(1400).fadeOut('slow').promise().done(function () {
+              msgLoop(i + 1);
+            });
+          }
+
+          msgLoop(0);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
